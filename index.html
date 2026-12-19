@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233f">
+<title>Atatepe MTAL | Akıllı Ders Zili</title>
+<style>
+:root{--bg:#0b1424;--panel:#13243b;--panel2:#1a304c;--line:#2b4260;--text:#f4f7fb;--muted:#a9bad0;--green:#36c98f;--blue:#66a8ff;--amber:#f6bd60;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#18304d 0,#0b1424 58%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:26px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#2c79c8,#37c991);display:grid;place-items:center;font-size:23px;font-weight:800}.school{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.appname{font-size:21px;font-weight:750}.pill{border:1px solid #31516e;color:#b9d8f5;border-radius:99px;padding:7px 12px;font-size:12px}
+.hero{margin-top:24px;background:linear-gradient(135deg,#183453,#12263e);border:1px solid #2b4968;border-radius:24px;padding:28px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;box-shadow:0 18px 50px #0004}
+.kicker{font-size:12px;color:#a8c6e4;letter-spacing:.12em;text-transform:uppercase}.clock{font-size:clamp(52px,9vw,88px);font-weight:800;letter-spacing:-.055em;line-height:1.1;margin:8px 0}.date{color:#c0d0e1}.status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 13px;border-radius:99px;background:#183f3b;color:#9ff0cd;font-weight:700;font-size:13px}.dot{width:8px;height:8px;background:var(--green);border-radius:50%}
+.countbox{background:#0c1c30aa;border:1px solid #34516d;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:center}.countlabel{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.count{font-size:clamp(38px,6vw,60px);font-weight:800;letter-spacing:-.04em;margin:7px 0}.next{color:#c5d5e6;font-size:14px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:18px}.panel{background:#12233a;border:1px solid var(--line);border-radius:20px;padding:20px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel h2{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted)}
+.schedule{display:flex;flex-direction:column;gap:8px}.lesson{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:11px 13px;border:1px solid transparent;border-radius:13px;background:#192d46}.lesson.active{background:#143e3b;border-color:#2a9d78;box-shadow:inset 3px 0 var(--green)}.lesson.past{opacity:.48}.num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#29435f;color:#dcecff;font-weight:750}.lesson.active .num{background:#246b58}.lname{font-weight:700}.ltime{font-size:12px;color:var(--muted)}.tag{font-size:11px;color:#b9c9da}
+.controls{display:flex;flex-direction:column;gap:12px}.btn{border:0;border-radius:12px;padding:11px 15px;background:#2b75bd;color:white;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(1.1)}.btn.secondary{background:#263d59;border:1px solid #3b5878}.btn.green{background:#16815f}.btn.red{background:#8c3941}.btn.small{padding:8px 11px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.notice{background:#3a2d17;border:1px solid #70562a;color:#ffe1a2;border-radius:13px;padding:12px;font-size:13px}.audio-state{color:var(--muted);font-size:13px}.field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}input,select{width:100%;background:#0c1a2c;color:var(--text);border:1px solid #38516d;border-radius:9px;padding:9px;font:inherit}input[type=checkbox]{width:auto}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.actions{display:flex;gap:8px;flex-wrap:wrap}.editor{display:none;margin-top:18px}.editor.open{display:block}.editrow{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end;padding:9px 0;border-bottom:1px solid #263c56}.editrow label{font-size:11px;color:var(--muted)}.editrow input{margin-top:4px}.footer{color:#8298b2;text-align:center;font-size:12px;margin-top:24px}.muted{color:var(--muted)}.hidden{display:none!important}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero{padding:21px}.editrow{grid-template-columns:1fr 1fr}.editrow .remove{grid-column:span 2}.wrap{padding:18px 12px 35px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">A</div><div><div class="school">Gemlik Atatepe Ticaret MTAL</div><div class="appname">Akıllı Ders Zili</div></div></div>
+ <div class="pill">WEB UYGULAMASI · TÜRKİYE SAATİ</div>
+</header>
+<section class="hero">
+ <div><div class="kicker">Canlı saat</div><div class="clock" id="clock">--:--:--</div><div class="date" id="date">Tarih yükleniyor…</div><div class="status" id="status"><span class="dot"></span><span>Program kontrol ediliyor</span></div></div>
+ <div class="countbox"><div class="countlabel" id="countLabel">Sonraki zile kalan süre</div><div class="count" id="count">--:--</div><div class="next" id="nextInfo">Ders programı yükleniyor</div></div>
+</section>
+<div class="grid">
+ <section class="panel">
+  <div class="panelhead"><h2>Günün ders programı</h2><span class="sub" id="dayLabel"></span></div>
+  <div class="schedule" id="schedule"></div>
+ </section>
+ <aside class="panel">
+  <div class="panelhead"><h2>Zil kontrolü</h2><span class="sub">Ses ayarları</span></div>
+  <div class="controls">
+   <div class="notice" id="audioNotice">Otomatik zil için önce aşağıdaki “Sesi etkinleştir” düğmesine bir kez basın. Tarayıcılar izinsiz ses çalınmasına izin vermez.</div>
+   <button class="btn green" id="enableAudio">Sesi etkinleştir</button>
+   <div class="audio-state" id="audioState">Ses henüz etkinleştirilmedi.</div>
+   <div class="row"><button class="btn secondary" id="testStart">Başlangıç zilini dene</button><button class="btn secondary" id="testEnd">Bitiş zilini dene</button></div>
+   <label class="field">Ses seviyesi <span id="volumeText">%65</span><input id="volume" type="range" min="0" max="100" value="65"></label>
+   <label class="field"><span class="row" style="justify-content:flex-start"><input type="checkbox" id="autoSound" checked> Zilleri otomatik çal</span></label>
+   <div class="sub">Not: Bilgisayar açık, sayfa açık ve ses etkin olmalıdır. Bazı tarayıcılar arka plandaki sekmelerde zamanlayıcıları yavaşlatabilir.</div>
+  </div>
+ </aside>
+</div>
+<section class="panel editor" id="editor">
+ <div class="panelhead"><h2>Ders saatlerini düzenle</h2><span class="sub">Bu tarayıcıda saklanır</span></div>
+ <div class="sub" style="margin-bottom:12px">Saatleri okulunuzun gerçek programına göre değiştirin. Her satır bir ders süresidir; ders bitişi ve sonraki ders başlangıcı arasındaki boşluk teneffüstür.</div>
+ <div id="editRows"></div>
+ <div class="actions" style="margin-top:14px"><button class="btn secondary" id="addRow">+ Ders ekle</button><button class="btn green" id="saveSchedule">Değişiklikleri kaydet</button><button class="btn secondary" id="resetSchedule">Örnek programa dön</button></div>
+</section>
+<div class="actions" style="justify-content:center;margin-top:18px">
+ <button class="btn secondary" id="editToggle">Ders saatlerini düzenle</button>
+ <button class="btn secondary" id="fullscreen">Tam ekran</button>
+</div>
+<div class="footer">Gemlik Atatepe Ticaret MTAL · Akıllı Ders Zili<br>Program ayarları bu cihazın tarayıcısında saklanır.</div>
+</div>
+<script>
+const defaults=[
+ ["1. Ders","08:30","09:10"],["2. Ders","09:10","09:50"],["3. Ders","10:05","10:45"],
+ ["4. Ders","10:45","11:25"],["5. Ders","11:35","12:15"],["6. Ders","12:55","13:35"],
+ ["7. Ders","13:35","14:15"],["8. Ders","14:25","15:05"],["9. Ders","15:05","15:45"],
+ ["10. Ders","15:50","16:30"],["11. Ders","16:30","17:10"]
+];
+let lessons=loadSchedule(),audioCtx=null,master=null,audioReady=false,lastEvents=new Set(),lastDay="";
+const $=id=>document.getElementById(id);
+function loadSchedule(){try{const x=JSON.parse(localStorage.getItem("atatepeSchedule"));return Array.isArray(x)&&x.length?x:defaults.map(a=>[...a])}catch{return defaults.map(a=>[...a])}}
+function save(){localStorage.setItem("atatepeSchedule",JSON.stringify(lessons))}
+function mins(t){const [h,m]=t.split(":").map(Number);return h*60+m}
+function validTime(t){return /^([01]\d|2[0-3]):[0-5]\d$/.test(t)}
+function todayKey(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()}
+function updateClock(){
+ const now=new Date(),h=String(now.getHours()).padStart(2,"0"),m=String(now.getMinutes()).padStart(2,"0"),s=String(now.getSeconds()).padStart(2,"0"),nowMin=now.getHours()*60+now.getMinutes();
+ $("clock").textContent=`${h}:${m}:${s}`;
+ $("date").textContent=new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+ $("dayLabel").textContent=new Intl.DateTimeFormat("tr-TR",{weekday:"long"}).format(now);
+ const key=todayKey(now);if(key!==lastDay){lastDay=key;lastEvents.clear()}
+ let current=null,next=null,phase="before";
+ for(let i=0;i<lessons.length;i++){const l=lessons[i],st=mins(l[1]),en=mins(l[2]);if(nowMin>=st&&nowMin<en){current=i;phase="lesson";break}if(nowMin<st){next={i,type:"start",at:st};phase=i===0?"before":"break";break}}
+ if(current!==null){const l=lessons[current],remaining=mins(l[2])-nowMin-1,secs=59-now.getSeconds();$("status").innerHTML='<span class="dot"></span><span>'+l[0]+' devam ediyor</span>';$("countLabel").textContent="Dersin bitmesine kalan süre";$("count").textContent=String(Math.max(0,remaining)).padStart(2,"0")+":"+String(secs).padStart(2,"0");$("nextInfo").textContent="Ders bitişi: "+l[2];}
+ else if(next){const l=lessons[next.i],delta=next.at-nowMin-1,secs=59-now.getSeconds();$("status").innerHTML='<span class="dot" style="background:var(--amber)"></span><span>'+(phase==="break"?"Teneffüs":"Ders başlamadı")+'</span>';$("countLabel").textContent="Sonraki zile kalan süre";$("count").textContent=String(Math.max(0,delta)).padStart(2,"0")+":"+String(secs).padStart(2,"0");$("nextInfo").textContent=l[0]+" başlangıcı · "+l[1];}
+ else {$("status").innerHTML='<span class="dot" style="background:var(--blue)"></span><span>Ders programı sona erdi</span>';$("countLabel").textContent="Bugünkü dersler tamamlandı";$("count").textContent="—";$("nextInfo").textContent="Bir sonraki okul günü görüşmek üzere."}
+ renderSchedule(nowMin,current);
+ checkBell(now,nowMin);
+}
+function renderSchedule(nowMin,current){$("schedule").innerHTML="";lessons.forEach((l,i)=>{const el=document.createElement("div");el.className="lesson"+(i===current?" active":nowMin>=mins(l[2])?" past":"");const tag=i===current?"ŞİMDİ":nowMin>=mins(l[2])?"Tamamlandı":"Bekliyor";el.innerHTML=`<div class="num">${i+1}</div><div><div class="lname"></div><div class="ltime"></div></div><div class="tag"></div>`;el.querySelector(".lname").textContent=l[0];el.querySelector(".ltime").textContent=l[1]+" – "+l[2];el.querySelector(".tag").textContent=tag;$("schedule").appendChild(el)})}
+function checkBell(now,nowMin){if(!audioReady||!$("autoSound").checked)return;const hh=String(now.getHours()).padStart(2,"0"),mm=String(now.getMinutes()).padStart(2,"0"),ss=now.getSeconds();if(ss>1)return;lessons.forEach((l,i)=>{if(l[1]===hh+":"+mm)fireOnce(todayKey(now)+"-"+i+"-start",playStart);if(l[2]===hh+":"+mm)fireOnce(todayKey(now)+"-"+i+"-end",playEnd)})}
+function fireOnce(key,fn){if(lastEvents.has(key))return;lastEvents.add(key);fn()}
+async function enableAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error("Tarayıcı ses desteği sunmuyor.");audioCtx=audioCtx||new C();if(audioCtx.state==="suspended")await audioCtx.resume();master=audioCtx.createGain();master.gain.value=Number($("volume").value)/100;master.connect(audioCtx.destination);audioReady=true;$("audioState").textContent="Ses etkin. Otomatik zil hazır.";$("audioNotice").textContent="Ses etkinleştirildi. Sayfa açık kaldığı sürece tanımlı saatlerde zil çalar.";$("enableAudio").textContent="Ses etkin";$("enableAudio").disabled=true;}catch(e){$("audioState").textContent="Ses etkinleştirilemedi: "+e.message}}
+function tone(freq,start,duration,type="sine",gain=.22){const osc=audioCtx.createOscillator(),g=audioCtx.createGain();osc.type=type;osc.frequency.value=freq;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(Math.max(.001,gain*Number($("volume").value)/65),start+.025);g.gain.setValueAtTime(Math.max(.001,gain*Number($("volume").value)/65),start+duration-.06);g.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(g);g.connect(master);osc.start(start);osc.stop(start+duration+.02)}
+function playStart(){if(!audioReady)return;const t=audioCtx.currentTime;tone(880,t,.42,"sine",.19);tone(1175,t+.48,.55,"sine",.19)}
+function playEnd(){if(!audioReady)return;const t=audioCtx.currentTime;tone(660,t,.28,"triangle",.2);tone(523,t+.32,.28,"triangle",.2);tone(392,t+.64,.62,"triangle",.2)}
+$("enableAudio").onclick=enableAudio;$("testStart").onclick=()=>audioReady?playStart():enableAudio().then(playStart);$("testEnd").onclick=()=>audioReady?playEnd():enableAudio().then(playEnd);
+$("volume").oninput=e=>{$("volumeText").textContent="%"+e.target.value;if(master)master.gain.value=Number(e.target.value)/100};
+$("editToggle").onclick=()=>{$("editor").classList.toggle("open");renderEditor()};
+$("fullscreen").onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+function renderEditor(){$("editRows").innerHTML="";lessons.forEach((l,i)=>{const row=document.createElement("div");row.className="editrow";row.innerHTML=`<label>Ders adı<input class="name" value=""></label><label>Başlangıç<input class="start" type="time"></label><label>Bitiş<input class="end" type="time"></label><button class="btn red small remove">Sil</button>`;row.querySelector(".name").value=l[0];row.querySelector(".start").value=l[1];row.querySelector(".end").value=l[2];row.querySelector(".remove").onclick=()=>{lessons.splice(i,1);renderEditor()};$("editRows").appendChild(row)})}
+$("addRow").onclick=()=>{lessons.push(["Yeni Ders","17:10","17:50"]);renderEditor()};
+$("saveSchedule").onclick=()=>{const rows=[...$("editRows").children],next=rows.map(r=>[r.querySelector(".name").value.trim(),r.querySelector(".start").value,r.querySelector(".end").value]);if(!next.length||next.some(l=>!l[0]||!validTime(l[1])||!validTime(l[2])||mins(l[2])<=mins(l[1]))){alert("Lütfen ders adlarını ve saatlerini kontrol edin. Bitiş saati başlangıçtan sonra olmalıdır.");return}next.sort((a,b)=>mins(a[1])-mins(b[1]));for(let i=1;i<next.length;i++){if(mins(next[i][1])<mins(next[i-1][2])){alert("Ders saatleri çakışıyor. Lütfen düzeltin.");return}}lessons=next;save();lastEvents.clear();renderEditor();updateClock();alert("Ders programı bu tarayıcıya kaydedildi.")};
+$("resetSchedule").onclick=()=>{if(confirm("Örnek ders programına dönülsün mü?")){lessons=defaults.map(a=>[...a]);save();renderEditor();updateClock()}};
+renderEditor();updateClock();setInterval(updateClock,250);
+</script>
+</body>
+</html>
